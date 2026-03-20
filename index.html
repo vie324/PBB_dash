@@ -901,17 +901,25 @@ is strictly prohibited.
 
         // 店舗マスタ
         const stores = [
-            { id: 1, name: "PBB 新宿店", code: "shinjuku" },
-            { id: 2, name: "PBB 新宿南口店", code: "shinjuku_south" }
+            { id: 1, name: "Premium Body Balance 大宮", code: "omiya" },
+            { id: 2, name: "Premium Body Balance 上尾", code: "ageo" },
+            { id: 3, name: "Premium Body Balance 銀座", code: "ginza" },
+            { id: 4, name: "小顔矯正 美プレミアム 越谷店", code: "koshigaya" },
+            { id: 5, name: "小顔矯正 美プレミアム 川越店", code: "kawagoe" },
+            { id: 6, name: "Premium Body Balance 熊谷", code: "kumagaya" },
+            { id: 7, name: "ドライヘッドスパ仙豆のちから メディカルスリープ 銀座プレミアムボディバランス店", code: "senzu_ginza" },
+            { id: 8, name: "小顔矯正・ハーブピーリング 小顔サロンBUPURA 大宮店", code: "bupura_omiya" }
         ];
 
         // メニューマスタ
         const menus = [
-            { id: 1, name: "剥離ありハーブピーリング(顔)", price: 18000, cost: 3000, availableStores: [1, 2] },
-            { id: 2, name: "剥離なしハーブピーリング(顔)", price: 15000, cost: 2500, availableStores: [1, 2] },
-            { id: 3, name: "剥離なしハーブピーリング(ボディ)", price: 20000, cost: 3500, availableStores: [1, 2] },
-            { id: 4, name: "よもぎ蒸し", price: 8000, cost: 1500, availableStores: [2] }, // PBB 新宿南口店のみ
-            { id: 5, name: "セルフホワイトニング", price: 5000, cost: 800, availableStores: [2] } // PBB 新宿南口店のみ
+            { id: 1, name: "剥離ありハーブピーリング(顔)", price: 18000, cost: 3000, availableStores: [1, 2, 3, 6] },
+            { id: 2, name: "剥離なしハーブピーリング(顔)", price: 15000, cost: 2500, availableStores: [1, 2, 3, 6] },
+            { id: 3, name: "剥離なしハーブピーリング(ボディ)", price: 20000, cost: 3500, availableStores: [1, 2, 3, 6] },
+            { id: 4, name: "小顔矯正", price: 12000, cost: 2000, availableStores: [4, 5] },
+            { id: 5, name: "ドライヘッドスパ", price: 10000, cost: 1500, availableStores: [7] },
+            { id: 6, name: "よもぎ蒸し", price: 8000, cost: 1500, availableStores: [1, 2, 3, 6] },
+            { id: 7, name: "セルフホワイトニング", price: 5000, cost: 800, availableStores: [1, 2, 3] }
         ];
 
         // 全角数字を半角数字に変換するヘルパー関数
@@ -1075,7 +1083,7 @@ is strictly prohibited.
                 date: '2026-01-15',
                 storeId: 1,
                 staffId: 1,
-                storeName: 'PBB 新宿店',
+                storeName: 'Premium Body Balance 大宮',
                 spotSales: 120000,
                 ticketSales: 85000,
                 ticketUsage: 54000,
@@ -1085,9 +1093,9 @@ is strictly prohibited.
             },
             {
                 date: '2026-01-16',
-                storeId: 1,
+                storeId: 2,
                 staffId: 2,
-                storeName: 'PBB 新宿店',
+                storeName: 'Premium Body Balance 上尾',
                 spotSales: 95000,
                 ticketSales: 0,
                 ticketUsage: 72000,
@@ -1097,9 +1105,9 @@ is strictly prohibited.
             },
             {
                 date: '2026-01-15',
-                storeId: 2,
+                storeId: 3,
                 staffId: 3,
-                storeName: 'PBB 新宿南口店',
+                storeName: 'Premium Body Balance 銀座',
                 spotSales: 78000,
                 ticketSales: 160000,
                 ticketUsage: 40000,
@@ -1113,9 +1121,9 @@ is strictly prohibited.
         // メニュー別売上データ（仮データ - 自由に編集可能）
         const initialMenuSalesData = [
             { menuId: 1, menuName: '剥離ありハーブピーリング(顔)', count: 8, sales: 144000, date: '2026-01-15', storeId: 1, staffId: 1 },
-            { menuId: 2, menuName: '剥離なしハーブピーリング(顔)', count: 12, sales: 180000, date: '2026-01-15', storeId: 1, staffId: 2 },
-            { menuId: 4, menuName: 'よもぎ蒸し', count: 6, sales: 48000, date: '2026-01-15', storeId: 2, staffId: 3 },
-            { menuId: 5, menuName: 'セルフホワイトニング', count: 10, sales: 50000, date: '2026-01-16', storeId: 2, staffId: 3 }
+            { menuId: 2, menuName: '剥離なしハーブピーリング(顔)', count: 12, sales: 180000, date: '2026-01-15', storeId: 2, staffId: 2 },
+            { menuId: 4, menuName: '小顔矯正', count: 6, sales: 72000, date: '2026-01-15', storeId: 4, staffId: 3 },
+            { menuId: 5, menuName: 'ドライヘッドスパ', count: 10, sales: 100000, date: '2026-01-16', storeId: 7, staffId: 3 }
         ];
         // メニュー売上構造: { menuId, menuName, count, sales, date, storeId, staffId }
 
@@ -4012,7 +4020,7 @@ is strictly prohibited.
                                                 <td className="py-3 text-right font-bold">¥{menu.sales.toLocaleString()}</td>
                                                 <td className="py-3 text-center">
                                                     <span className="text-xs px-2 py-1 bg-gray-100 rounded">
-                                                        {menu.storeIds.length === 2 ? '両店舗' : menu.storeIds.includes(1) ? 'PBB 新宿店のみ' : 'PBB 新宿南口店のみ'}
+                                                        {menu.storeIds.length === stores.length ? '全店舗' : menu.storeIds.map(id => stores.find(s => s.id === id)?.name?.replace(/Premium Body Balance /g, 'PBB ') || '').filter(Boolean).join(', ')}
                                                     </span>
                                                 </td>
                                             </tr>
@@ -4047,8 +4055,9 @@ is strictly prohibited.
                             <div>
                                 <h3 className="font-bold text-brown-800 mb-2">店舗限定メニュー情報</h3>
                                 <p className="text-sm text-gray-700">
-                                    「よもぎ蒸し」と「セルフホワイトニング」は<span className="font-bold text-gold-700">PBB 新宿南口店でのみ</span>提供しているメニューです。
-                                    PBB 新宿店でも提供を検討する場合は、設備投資と収益性のシミュレーションをお勧めします。
+                                    「小顔矯正」は<span className="font-bold text-gold-700">美プレミアム 越谷店・川越店</span>、
+                                    「ドライヘッドスパ」は<span className="font-bold text-gold-700">仙豆のちから 銀座店</span>での限定メニューです。
+                                    各店舗の専門メニューを活かした集客戦略をお勧めします。
                                 </p>
                             </div>
                         </div>
@@ -5728,10 +5737,7 @@ is strictly prohibited.
                                             customerList={customerList}
                                             onNavigate={setActiveTab}
                                             mobileOptimized={mobileOptimized}
-                                            storeData={[
-                                                { id: 1, name: 'PBB 新宿店' },
-                                                { id: 2, name: 'PBB 新宿南口店' }
-                                            ]}
+                                            storeData={stores.map(s => ({ id: s.id, name: s.name }))}
                                         />
                                     )
                                 )}
